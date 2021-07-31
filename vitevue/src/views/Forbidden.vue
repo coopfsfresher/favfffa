@@ -8,13 +8,15 @@
 
 <script>
 import { useRouter } from 'vue-router'
-import { INITIAL_SECURE_PATH } from '/config.js'
+import { useStore } from 'vuex'
+import { INITIAL_SECURE_PATH, INITIAL_PUBLIC_PATH } from '/config.js'
 
 export default {
   name: 'Forbidden',
   setup(props, context) {
     const router = useRouter()
-    const goHome = () => router.push(INITIAL_SECURE_PATH)
+    const store = useStore()
+    const goHome = () => router.push(store.state.user ? INITIAL_SECURE_PATH : INITIAL_PUBLIC_PATH)
     return {
       goHome
     }
